@@ -1,0 +1,348 @@
+.rush-lane {
+  min-height: 20rem;
+  border-top: 1px solid #c8a86b4f;
+  background:
+    linear-gradient(180deg, #0b141bba, #10192366 42%, #070c13e8),
+    url('/atlas/freljord.jpg') center 53% / cover;
+}
+
+.rush-target {
+  isolation: isolate;
+  display: grid;
+  width: min(100%, 17rem);
+  min-height: 13rem;
+  justify-items: center;
+  align-content: center;
+  gap: .2rem;
+  border: 1px solid #dde6ee57;
+  border-radius: 48% 48% 1rem 1rem;
+  background: radial-gradient(ellipse at 50% 55%, #604b4f70, #101923cf 68%, #10192365);
+  color: #f8f6f1;
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.rush-target:hover { border-color: #f5d6a3bd; }
+.rush-target:active .rush-minion { transform: translateY(4px) scale(.97); }
+.rush-target[data-cannon="true"] {
+  background: radial-gradient(ellipse at 50% 54%, #814e353e, #111821d6 70%);
+  border-color: #e7ab658c;
+}
+
+.rush-target[data-finisher="true"] {
+  border-color: #ffe390;
+  box-shadow: 0 0 20px #c792443a, inset 0 0 20px #ffd87913;
+}
+
+.rush-wave {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.rush-wave-mark {
+  width: .65rem;
+  height: .65rem;
+  border: 1px solid #ead1a080;
+  border-radius: .15rem;
+  background: #07101ab8;
+}
+
+.rush-wave-mark--caster { border-radius: 100%; }
+.rush-wave-mark--cannon { transform: rotate(45deg); border-color: #ffcb79; }
+.rush-wave-mark[data-cleared="true"] { border-color: #8dbd9eb8; background: #8dbd9e; }
+.rush-wave-mark[aria-current="step"] { border-color: #ffecb8; background: #ffda85; box-shadow: 0 0 10px #ffe29188; }
+
+.rush-cannon-clock {
+  position: absolute;
+  z-index: 2;
+  inset: .15rem .25rem auto auto;
+  width: min(100%, 10.5rem);
+  padding: .35rem .5rem;
+  border: 1px solid #f5bd719e;
+  border-radius: .4rem;
+  background: #22191bf5;
+  color: #ffdd9e;
+  pointer-events: none;
+}
+
+.rush-cannon-clock[data-urgent="true"] {
+  border-color: #ffa69b;
+  color: #ffb5a8;
+}
+
+.rush-cannon-clock progress {
+  display: block;
+  width: 100%;
+  height: .32rem;
+  margin-top: .25rem;
+  accent-color: currentColor;
+}
+
+.rush-duel::before {
+  position: absolute;
+  z-index: -1;
+  inset: 64% 0 6%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #b6d9fa40, transparent 70%);
+  content: '';
+}
+
+.rush-champion {
+  width: clamp(2.75rem, 8vw, 4.5rem);
+  aspect-ratio: 1;
+  border-radius: .7rem;
+  border: 1px solid #fde4b370;
+  background: #0c1724;
+  box-shadow: 0 0 1rem #95c4ff52;
+  object-fit: contain;
+}
+
+.rush-champion[data-sprite="true"] {
+  width: clamp(4.5rem, 14vw, 8rem);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 3px #080c14c0);
+}
+
+.rush-champion[data-attack="melee"] { animation: rush-lunge 270ms ease-out both; }
+.rush-champion[data-attack="ranged"] { animation: rush-recoil 220ms ease-out both; }
+.rush-champion[data-attack="steel"] { animation: rush-lunge 390ms ease-in-out both; }
+.rush-champion:is([data-attack="arcane"], [data-attack="volley"]) { animation: rush-recoil 360ms ease-in-out both; }
+
+.rush-minion {
+  --armor-dark: #652d47;
+  --armor-light: #c97e79;
+  --metal: #deaa91;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 8rem;
+  height: 8rem;
+  transition: transform 100ms ease-out;
+}
+
+.rush-minion::after {
+  position: absolute;
+  z-index: -2;
+  inset: 87% 8% 1%;
+  border-radius: 50%;
+  background: #070b11a1;
+  filter: blur(4px);
+  content: '';
+}
+
+.rush-minion--caster { --armor-dark: #452756; --armor-light: #a679bd; --metal: #ddbadb; }
+.rush-minion--cannon { --armor-dark: #604032; --armor-light: #bb8051; --metal: #e4bc7a; }
+
+.rush-minion-feet {
+  position: absolute;
+  inset: 74% 21% 7% 25%;
+  background: linear-gradient(90deg, #222631 0 39%, transparent 40% 61%, #222631 62%);
+  transform: perspective(3rem) rotateX(20deg);
+  border-radius: 30%;
+}
+
+.rush-minion-body {
+  position: absolute;
+  inset: 49% 19% 12%;
+  border: 3px solid #342734;
+  border-radius: 27% 27% 41% 41%;
+  background: linear-gradient(148deg, var(--armor-light), var(--armor-dark) 70%);
+  box-shadow: inset 0 -8px #211c2c55;
+}
+
+.rush-minion-helm {
+  position: absolute;
+  inset: 11% 26% 42%;
+  display: grid;
+  place-items: center;
+  border: 3px solid #322839;
+  border-radius: 42% 42% 27% 27%;
+  background: linear-gradient(145deg, var(--metal), var(--armor-light) 53%, var(--armor-dark));
+  box-shadow: 0 7px 0 #211b26aa;
+}
+
+.rush-minion-helm::before {
+  position: absolute;
+  inset: -16% 38% 70%;
+  border: 2px solid #382c39;
+  border-radius: 50% 50% 28% 28%;
+  background: var(--armor-light);
+  content: '';
+}
+
+.rush-minion-helm > span {
+  width: 79%;
+  height: 31%;
+  border-radius: 25%;
+  background: radial-gradient(circle at 28% 50%, #ffd89d 0 11%, transparent 13%),
+    radial-gradient(circle at 70% 50%, #ffd89d 0 11%, transparent 13%), #261e30;
+}
+
+.rush-minion-gear {
+  position: absolute;
+  right: 7%;
+  bottom: 12%;
+  width: 23%;
+  height: 48%;
+  transform: rotate(23deg);
+  border: 2px solid #3d2c33;
+  border-radius: 50% 50% 17% 17%;
+  background: linear-gradient(90deg, #514650, #d5d4d2 55%, #a99a93);
+  clip-path: polygon(50% 0, 75% 27%, 75% 57%, 97% 62%, 97% 72%, 66% 72%, 63% 100%, 36% 100%, 34% 72%, 3% 72%, 3% 62%, 25% 57%, 25% 27%);
+}
+
+.rush-minion--caster .rush-minion-gear {
+  right: 4%;
+  height: 64%;
+  transform: rotate(15deg);
+  clip-path: polygon(50% 0, 85% 8%, 100% 27%, 65% 38%, 63% 100%, 37% 100%, 34% 38%, 0 27%, 12% 8%);
+  background: linear-gradient(#eff1ff, #c29deb 35%, #504060 36%, #221d32);
+}
+
+.rush-minion--cannon .rush-minion-body { inset: 52% 11% 14%; }
+.rush-minion--cannon .rush-minion-feet {
+  inset: 70% 14% 5%;
+  background: radial-gradient(circle at 19% 50%, #b99458 0 12%, #322b35 14% 26%, transparent 28%),
+    radial-gradient(circle at 81% 50%, #b99458 0 12%, #322b35 14% 26%, transparent 28%);
+}
+
+.rush-minion--cannon .rush-minion-gear {
+  right: 2%;
+  bottom: 36%;
+  width: 43%;
+  height: 23%;
+  transform: rotate(-27deg);
+  border: 2px solid #302631;
+  border-radius: 15% 32% 32% 15%;
+  background: repeating-linear-gradient(90deg, #51444d 0 12px, #9e7e68 12px 16px);
+  clip-path: none;
+}
+
+.rush-hit {
+  position: absolute;
+  inset: 18% auto auto 50%;
+  z-index: 1;
+  color: #ffe19d;
+  text-shadow: 0 2px 4px #160c12, 0 0 10px #351929;
+  font-size: 1.35rem;
+  font-weight: 800;
+  pointer-events: none;
+  animation: rush-float 460ms ease-out both;
+}
+
+.rush-hit::before {
+  position: absolute;
+  z-index: -1;
+  width: 5rem;
+  height: .35rem;
+  border-radius: 100%;
+  background: #fff4bb;
+  box-shadow: 0 0 1rem #fdc068;
+  content: '';
+}
+
+.rush-hit--melee::before { transform: translate(-30%, 2.7rem) rotate(-37deg); }
+.rush-hit--ranged::before { animation: rush-bolt 220ms ease-out both; }
+
+.rush-hit:is(.rush-hit--steel, .rush-hit--arcane, .rush-hit--volley) {
+  color: #d4f5ff;
+  animation-duration: 660ms;
+}
+
+.rush-hit--steel::before {
+  width: 7rem;
+  height: .75rem;
+  background: linear-gradient(90deg, transparent, #fff3ca, #ff9e63, transparent);
+  box-shadow: 0 0 1.25rem #ffa764;
+  transform: translate(-20%, 2.7rem) rotate(-42deg);
+}
+
+.rush-hit--arcane::before {
+  width: 4rem;
+  height: 4rem;
+  border: 2px solid #cdeaff;
+  border-radius: 40%;
+  background: radial-gradient(#e4f4ffb0, #8065ef55 60%, transparent 74%);
+  box-shadow: 0 0 1.3rem #c6acff;
+  animation: rush-burst 490ms ease-out both;
+}
+
+.rush-hit--volley::before {
+  background: #dcf8ff;
+  box-shadow: 0 -9px 3px #aadef2, 0 9px 3px #aadef2, 0 0 1.3rem #96def6;
+  animation: rush-bolt 410ms ease-out both;
+}
+
+.rush-wave-clear {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 4.2rem;
+  width: fit-content;
+  margin-inline: auto;
+  border: 1px solid #f8d28a9e;
+  border-radius: .4rem;
+  background: #19121aef;
+  padding: .4rem .75rem;
+  color: #fff0c6;
+  font-weight: 700;
+  pointer-events: none;
+  animation: rush-wave-badge 1250ms ease-out both;
+}
+
+.rush-ability {
+  border-top: 1px solid #abd8ff30;
+}
+
+.rush-health {
+  appearance: none;
+  height: .65rem;
+  background: #21202a;
+  border-radius: 1rem;
+  accent-color: #f3a28f;
+}
+
+.rush-health::-webkit-meter-bar { border: 0; border-radius: 1rem; background: #21202a; }
+.rush-health::-webkit-meter-optimum-value { border-radius: 1rem; background: #f3a28f; }
+.rush-health::-moz-meter-bar { border-radius: 1rem; background: #f3a28f; }
+
+@keyframes rush-float {
+  from { transform: translate(-30%, 1rem); opacity: 1; }
+  65% { opacity: 1; }
+  to { transform: translate(-30%, -.7rem); opacity: 0; }
+}
+
+@keyframes rush-bolt {
+  from { transform: translate(-150%, 2.5rem) rotate(22deg) scaleX(.5); }
+  to { transform: translate(-35%, 3.4rem) rotate(22deg) scaleX(.2); opacity: 0; }
+}
+
+@keyframes rush-lunge {
+  0%, 100% { transform: translateX(0); }
+  40% { transform: translateX(28%) rotate(7deg); filter: brightness(1.35); }
+}
+
+@keyframes rush-recoil {
+  0%, 100% { transform: translateX(0); }
+  35% { transform: translateX(-9%); filter: brightness(1.4); }
+}
+
+@keyframes rush-burst {
+  from { transform: translate(-18%, 2rem) rotate(35deg) scale(.2); }
+  to { transform: translate(-18%, 2rem) rotate(115deg) scale(1.45); opacity: 0; }
+}
+
+@keyframes rush-wave-badge {
+  0% { transform: translateY(.45rem); opacity: 0; }
+  14%, 68% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-.35rem); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rush-hit, .rush-hit::before, .rush-wave-clear { display: none; }
+  .rush-champion[data-attack] { animation: none; }
+  .rush-minion { transition: none; }
+}

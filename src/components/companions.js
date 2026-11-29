@@ -1,0 +1,15 @@
+export const companions = {
+  ionia: { id: 'ahri', name: 'Ahri', skills: { q: ['Orb of Deception', 'orb', '#83d9ff'], w: ['Fox-Fire', 'burst', '#a293ff'], e: ['Charm', 'orb', '#ff82b3'] } },
+  freljord: { id: 'ashe', name: 'Ashe', skills: { q: ['Ranger’s Focus', 'volley'], w: ['Volley', 'volley'], e: ['Hawkshot', 'orb'] } },
+  demacia: { id: 'lux', name: 'Lux', skills: { q: ['Light Binding', 'bolt'], w: ['Prismatic Barrier', 'aura'], e: ['Lucent Singularity', 'field'] } },
+  noxus: { id: 'darius', name: 'Darius', skills: { q: ['Decimate', 'sweep'], w: ['Crippling Strike', 'sweep'], e: ['Apprehend', 'sweep'] } },
+  piltover: { id: 'caitlyn', name: 'Caitlyn', skills: { q: ['Piltover Peacemaker', 'bolt'], w: ['Yordle Snap Trap', 'field'], e: ['90 Caliber Net', 'burst'] } },
+  zaun: { id: 'jinx', name: 'Jinx', skills: { q: ['Switcheroo!', 'burst'], w: ['Zap!', 'bolt'], e: ['Flame Chompers!', 'field'] } },
+  bilgewater: { id: 'miss-fortune', name: 'Miss Fortune', skills: { q: ['Double Up', 'bolt'], w: ['Strut', 'dash'], e: ['Make It Rain', 'burst'] } },
+  targon: { id: 'leona', name: 'Leona', skills: { q: ['Shield of Daybreak', 'sweep'], w: ['Eclipse', 'aura'], e: ['Zenith Blade', 'dash'] } },
+  shurima: { id: 'azir', name: 'Azir', skills: { q: ['Conquering Sands', 'sweep'], w: ['Arise!', 'field'], e: ['Shifting Sands', 'dash'] } },
+  ixtal: { id: 'qiyana', name: 'Qiyana', skills: { q: ['Elemental Wrath', 'sweep'], w: ['Terrashape', 'aura'], e: ['Audacity', 'dash'] } },
+  'shadow-isles': { id: 'thresh', name: 'Thresh', skills: { q: ['Death Sentence', 'hook'], w: ['Dark Passage', 'aura'], e: ['Flay', 'sweep'] } },
+  'bandle-city': { id: 'teemo', name: 'Teemo', skills: { q: ['Blinding Dart', 'bolt'], w: ['Move Quick', 'dash'], e: ['Toxic Shot', 'burst'] } },
+  void: { id: 'kaisa', name: 'Kai’Sa', skills: { q: ['Icathian Rain', 'burst'], w: ['Void Seeker', 'bolt'], e: ['Supercharge', 'dash'] } },
+}

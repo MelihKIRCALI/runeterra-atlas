@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-accent: var(--region-accent);
+  --color-accent-soft: var(--region-accent-soft);
+  --color-ink: var(--region-ink);
+  --color-panel: var(--region-panel);
+  --color-panel-hover: var(--region-panel-hover);
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-[#0e1016] text-stone-100 antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--region-accent, #f3c7be);
+    outline-offset: 4px;
+  }
+}
+
+[data-region="rose"] {
+  --region-accent: #f3b9a8;
+  --region-accent-soft: #ffe0d3;
+  --region-ink: #111017;
+  --region-panel: #221b26;
+  --region-panel-hover: #312431;
+}
+
+[data-region="frost"] {
+  --region-accent: #aee0ff;
+  --region-accent-soft: #d8f0ff;
+  --region-ink: #0e1620;
+  --region-panel: #172735;
+  --region-panel-hover: #203649;
+}
+
+[data-region="gold"] {
+  --region-accent: #f0ca83;
+  --region-accent-soft: #ffe8b6;
+  --region-ink: #17120f;
+  --region-panel: #2a221b;
+  --region-panel-hover: #3a3024;
+}
+
+[data-region="mist"] {
+  --region-accent: #9ce0c5;
+  --region-accent-soft: #ccf7e4;
+  --region-ink: #101714;
+  --region-panel: #1a2a25;
+  --region-panel-hover: #243b32;
+}
+
+[data-region="silver"] {
+  --region-accent: #c7d9fa;
+  --region-accent-soft: #ecf3ff;
+  --region-ink: #131924;
+  --region-panel: #212b3a;
+  --region-panel-hover: #2e3c50;
+}
+
+[data-region="crimson"] {
+  --region-accent: #f5a3a5;
+  --region-accent-soft: #ffd6d3;
+  --region-ink: #1a1115;
+  --region-panel: #301d24;
+  --region-panel-hover: #40262f;
+}
+
+[data-region="lime"] {
+  --region-accent: #bce58b;
+  --region-accent-soft: #dff6c4;
+  --region-ink: #13190f;
+  --region-panel: #222d1a;
+  --region-panel-hover: #314024;
+}
+
+[data-region="tide"] {
+  --region-accent: #83dedb;
+  --region-accent-soft: #c5f4ef;
+  --region-ink: #10191b;
+  --region-panel: #1a2d30;
+  --region-panel-hover: #234248;
+}
+
+[data-region="sand"] {
+  --region-accent: #ffcb86;
+  --region-accent-soft: #ffe8c7;
+  --region-ink: #1b150e;
+  --region-panel: #322719;
+  --region-panel-hover: #473522;
+}
+
+[data-region="violet"] {
+  --region-accent: #d5b1ff;
+  --region-accent-soft: #eedbff;
+  --region-ink: #181122;
+  --region-panel: #2a1d3a;
+  --region-panel-hover: #3b2a51;
+}
+
+.atlas-shell {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 90% 0%, var(--region-panel), transparent 54rem), var(--region-ink);
+}
+
+.atlas-shell::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(100deg, var(--region-ink) 4%, transparent 80%),
+    linear-gradient(0deg, var(--region-ink), transparent 70%),
+    var(--region-backdrop) center / cover no-repeat;
+  opacity: 0.4;
+  content: "";
+}
+
+@media (width < 40rem) {
+  .atlas-shell::before {
+    opacity: 0.3;
+  }
+}
+
+.atlas-mark {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  transform: rotate(45deg);
+  border: 1px solid currentColor;
+}
+
+.atlas-mark::after {
+  width: 45%;
+  height: 45%;
+  background: currentColor;
+  content: "";
+}
+
+.map-pin {
+  border-color: color-mix(in srgb, var(--region-accent) 70%, transparent);
+  background-color: #0b121bee;
+  color: var(--region-accent-soft);
+  box-shadow: 0 2px 8px #0008;
+}
+
+.map-pin:enabled:hover,
+.map-pin[aria-pressed="true"] {
+  border-color: var(--region-accent);
+  background-color: var(--region-accent);
+  color: #10141b;
+}
+
+.map-pin[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px #10141bb0, 0 0 18px var(--region-accent);
+}
+
+.map-pin[data-result="correct"] {
+  border-color: #bce58b;
+  background-color: #bce58b;
+  color: #101811;
+  box-shadow: 0 0 0 3px #10141bb0, 0 0 16px #bce58b;
+}
+
+.map-pin[data-result="incorrect"] {
+  border-color: #f5a3a5;
+  background-color: #f5a3a5;
+  color: #241016;
+  box-shadow: 0 0 0 3px #10141bb0;
+}
+
+.challenge-scenery {
+  opacity: 0.8;
+  animation: challenge-drift 14s ease-in-out infinite alternate;
+}
+
+.challenge-scenery[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.atlas-image-reveal {
+  animation: atlas-reveal 340ms ease-out both;
+}
+
+@keyframes challenge-drift {
+  from { transform: translateX(1%) scale(1.06); }
+  to { transform: translateX(-1.5%) scale(1.12); }
+}
+
+@keyframes atlas-reveal {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .challenge-scenery,
+  .atlas-image-reveal {
+    animation: none;
+  }
+}

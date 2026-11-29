@@ -1,0 +1,207 @@
+.poro-peek {
+  position: absolute;
+  right: 13%;
+  bottom: 0;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: end center;
+  border-radius: 45% 45% 0 0;
+  cursor: pointer;
+}
+
+.poro-peek:focus-visible { outline-offset: -3px; }
+
+.poro-peek .poro-sprite {
+  --poro-size: 34px;
+  transform: translateY(37%);
+  transition: transform 180ms ease-out;
+}
+
+.poro-peek:hover .poro-sprite,
+.poro-peek:focus-visible .poro-sprite { transform: translateY(12%); }
+
+.poro-parade {
+  position: fixed;
+  z-index: 40;
+  inset: auto 0 0;
+  height: 7rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.poro-runner {
+  position: absolute;
+  bottom: max(9px, env(safe-area-inset-bottom));
+  left: 0;
+  animation-duration: var(--poro-duration);
+  animation-fill-mode: both;
+}
+
+.poro-sprite {
+  --poro-size: clamp(46px, 8vw, 70px);
+  --poro-wool: #fff9ec;
+  --poro-shade: #b5c9d8;
+  --poro-knit: #5477a5;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: var(--poro-size);
+  height: calc(var(--poro-size) * .95);
+}
+
+.poro-runner--scout .poro-sprite { --poro-knit: #a76760; --poro-wool: #ffefd8; }
+.poro-runner--hopper .poro-sprite { --poro-knit: #5a806a; --poro-wool: #f0f5ff; }
+
+.poro-shadow {
+  position: absolute;
+  inset: 86% 7% 0;
+  border-radius: 50%;
+  background: #07121a70;
+  filter: blur(2px);
+}
+
+.poro-fleece {
+  position: absolute;
+  inset: 24% 4% 9%;
+  border: 1px solid #8098ab;
+  border-radius: 45% 49% 39% 43%;
+  background: radial-gradient(ellipse at 32% 25%, #fffef8, transparent 65%), var(--poro-wool);
+  box-shadow: inset 0 -5px 0 var(--poro-shade), 0 2px 5px #07121a50;
+}
+
+.poro-horn {
+  position: absolute;
+  z-index: -1;
+  top: -27%;
+  width: 23%;
+  height: 46%;
+  border: 1px solid #55463d;
+  border-radius: 80% 20% 50% 50%;
+  background: linear-gradient(110deg, #cdad89, #785b55);
+}
+
+.poro-horn--left { left: 10%; transform: rotate(-25deg); }
+.poro-horn--right { right: 10%; transform: scaleX(-1) rotate(-25deg); }
+
+.poro-fringe {
+  position: absolute;
+  top: -12%;
+  left: 34%;
+  width: 28%;
+  height: 32%;
+  transform: rotate(-17deg);
+  border-radius: 65% 35% 60% 40%;
+  background: #fffdf3;
+  box-shadow: 5px 3px 0 -1px var(--poro-wool);
+}
+
+.poro-eyes {
+  position: absolute;
+  top: 39%;
+  left: 29%;
+  width: 9%;
+  height: 15%;
+  border-radius: 80%;
+  background: #202b39;
+}
+
+.poro-eyes::after {
+  position: absolute;
+  inset: 0;
+  transform: translateX(340%);
+  border-radius: inherit;
+  background: inherit;
+  content: '';
+}
+
+.poro-mouth {
+  position: absolute;
+  top: 57%;
+  left: 46%;
+  width: 15%;
+  height: 16%;
+  border-radius: 35% 40% 70% 65%;
+  background: #553e4f;
+  box-shadow: inset 0 -3px #e89aa9;
+}
+
+.poro-scarf {
+  position: absolute;
+  right: 12%;
+  bottom: -2%;
+  width: 38%;
+  height: 16%;
+  transform: rotate(-11deg);
+  border-radius: 40%;
+  background: repeating-linear-gradient(90deg, var(--poro-knit) 0 5px, #fff5db 5px 7px);
+}
+
+.poro-foot {
+  position: absolute;
+  bottom: 5%;
+  width: 24%;
+  height: 15%;
+  border-radius: 60%;
+  background: #536774;
+}
+
+.poro-foot--left { left: 21%; }
+.poro-foot--right { right: 18%; }
+
+.poro-runner--lookout { animation-name: poro-lookout; }
+.poro-runner--scout { animation-name: poro-scout; }
+.poro-runner--hopper { animation-name: poro-hopper; }
+.poro-runner--lookout .poro-sprite { animation: poro-react var(--poro-duration) both; }
+.poro-runner--scout .poro-sprite { animation: poro-turn var(--poro-duration) both; }
+.poro-runner--hopper .poro-sprite { animation: poro-hop .42s ease-in-out infinite alternate; }
+.poro-runner .poro-foot { animation: poro-step 220ms ease-in-out infinite alternate; }
+.poro-runner .poro-foot--right { animation-delay: -220ms; }
+.poro-runner--lookout .poro-eyes { animation: poro-blink var(--poro-duration) linear both; }
+
+@keyframes poro-lookout {
+  0% { transform: translateX(-5rem); }
+  29%, 59% { transform: translateX(33vw); }
+  64% { transform: translateX(calc(33vw - 7px)); }
+  68% { transform: translateX(33vw); }
+  100% { transform: translateX(calc(100vw + 1rem)); }
+}
+
+@keyframes poro-scout {
+  0%, 11% { transform: translateX(-5rem); }
+  40%, 44% { transform: translateX(58vw); }
+  60%, 62% { transform: translateX(calc(33vw + clamp(34px, 6vw, 53px))); }
+  68% { transform: translateX(48vw); }
+  94%, 100% { transform: translateX(calc(100vw + 1rem)); }
+}
+
+@keyframes poro-hopper {
+  0%, 30% { transform: translateX(-5rem); }
+  83%, 100% { transform: translateX(calc(100vw + 1rem)); }
+}
+
+@keyframes poro-turn {
+  0%, 40%, 66%, 100% { transform: scaleX(1); }
+  44%, 62% { transform: scaleX(-1); }
+}
+
+@keyframes poro-react {
+  0%, 58%, 70%, 100% { transform: translateY(0); }
+  64% { transform: translateY(-9px) rotate(-9deg); }
+}
+
+@keyframes poro-blink {
+  0%, 38%, 42%, 52%, 56%, 100% { transform: scaleY(1); }
+  40%, 54% { transform: scaleY(.12); }
+}
+
+@keyframes poro-step { to { transform: translateY(-4px); } }
+@keyframes poro-hop { to { transform: translateY(-21px) rotate(-6deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .poro-peek .poro-sprite { transition: none; }
+  .poro-runner, .poro-parade .poro-runner :is(.poro-sprite, .poro-foot, .poro-eyes) { animation: none; }
+  .poro-runner--lookout { left: calc(50% - 5rem); }
+  .poro-runner--scout { left: calc(50% - 1.5rem); }
+  .poro-runner--hopper { left: calc(50% + 2rem); }
+}
